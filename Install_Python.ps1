@@ -10,12 +10,13 @@ function RefreshPath {
 winget install --id 9NQ7512CXL7T -e
 RefreshPath
 pymanager install --configure
-[Environment]::SetEnvironmentVariable( 'Path', "${env:PATH};${env:LOCALAPPDATA}\Python\pythoncore-3.14-64\Scripts", 'User' )
-[Environment]::SetEnvironmentVariable( 'Path', "${env:PATH};${env:APPDATA}\Python\Python314\Scripts", 'User' )
+RefreshPath
+[Environment]::SetEnvironmentVariable( 'Path', "${env:PATH};${env:LOCALAPPDATA}\Python\pythoncore-3.15-64\Scripts", 'User' )
 RefreshPath
 python3 -m pip install -U pip
 
 #Install pipx
-python3 -m pip install -U --user pipx setuptools
+[Environment]::SetEnvironmentVariable( 'Path', "${env:PATH};${env:APPDATA}\Python\Python315\Scripts", 'User' )
 RefreshPath
+python3 -m pip install -U --user pipx setuptools
 python3 -m pipx ensurepath
