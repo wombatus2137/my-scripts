@@ -56,6 +56,7 @@ git config --global gpg.program 'C:\Program Files\Git\usr\bin\gpg.exe'
 #?Is winget NodeJS packege officially supported?
 winget install --id OpenJS.NodeJS.LTS -e -s winget
 RefreshPath
+npm config set allow-scripts=pnpm --location=user
 npx get-pnpm
 RefreshPath
 pnpm install -g commitizen cz-conventional-changelog
